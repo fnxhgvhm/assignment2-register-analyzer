@@ -83,6 +83,18 @@ main:
     mov [element4], rax
     nop                             ; BREAKPOINT 11
 
+    ; Part 3: processor flags
+    mov rax, 25
+    sub rax, 25                     ; 25 - 25 = 0, sets ZF
+    nop                             ; BREAKPOINT 12
+
+    mov ax, 3
+    sub ax, 5                       ; needs a borrow: sets CF and SF
+    nop                             ; BREAKPOINT 13
+
+    mov al, 127
+    add al, 1                       ; 127 is the signed maximum: sets OF and SF
+    nop                             ; BREAKPOINT 14
     pop rbx
     xor rax, rax                    ; return 0
     ret
