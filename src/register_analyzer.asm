@@ -7,6 +7,15 @@ section .data
     byte_data db 0x3A
     word_data dw 0x1234
 
+    ; Part 2
+    numbers        dq 10, 20, 30, 40, 50
+    direct_value   dq 0
+    indirect_value dq 0
+    indexed_value  dq 0
+    element1       dq 0
+    element2       dq 0
+    element4       dq 0
+
 section .text
 global main
 
@@ -35,13 +44,44 @@ main:
 
     ; Other registers
     mov rbx, 0x123456789ABCDEF0
-    mov bh, 0x11
-    mov bl, 0x22
+    mov bh, 0x11                    ; bits 8-15 of rbx
+    mov bl, 0x22                    ; bits 0-7 of rbx
     mov rcx, 0x123456789ABCDEF0
     mov cx, 0x3344                  ; bits 0-15 of rcx
     mov rdx, 0x123456789ABCDEF0
     mov edx, 0x55667788             ; upper half of rdx becomes 0
     nop                             ; BREAKPOINT 7: rbx, rcx, rdx
+
+    ; Part 2: register and immediate addressing
+    mov rax, rbx                    ; register: source is rbx
+    mov rcx, 100                    ; immediate: value is inside the instruction
+    mov rdx, 0x1234
+    nop                             ; BREAKPOINT 8
+
+    ; Direct addressing
+    mov rax, [numbers]
+    mov [direct_value], rax
+
+    ; Register-indirect addressing
+    lea rbx, [numbers]              ; lea loads the address
+    mov rax, [rbx]
+    mov [indirect_value], rax
+    nop                             ; BREAKPOINT 9
+
+    ; Based-indexed addressing
+    mov rcx, 2
+    mov rax, [rbx + rcx*8]          ; numbers[2]
+    mov [indexed_value], rax
+    nop                             ; BREAKPOINT 10
+
+    ; Displacement and indexed addressing
+    mov rax, [rbx + 8]              ; numbers[1]
+    mov [element1], rax
+    mov rax, [rbx + rcx*8]          ; numbers[2]
+    mov [element2], rax
+    mov rax, [rbx + rcx*8 + 16]     ; numbers[4]
+    mov [element4], rax
+    nop                             ; BREAKPOINT 11
 
     pop rbx
     xor rax, rax                    ; return 0
