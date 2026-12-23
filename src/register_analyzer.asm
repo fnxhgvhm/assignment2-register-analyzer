@@ -15,6 +15,14 @@ section .data
     element1       dq 0
     element2       dq 0
     element4       dq 0
+    
+    ; Part 4
+    bit_a      db 0x3C
+    bit_b      db 0x0F
+    and_result db 0
+    or_result  db 0
+    xor_result db 0
+    not_result db 0
 
 section .text
 global main
@@ -95,6 +103,27 @@ main:
     mov al, 127
     add al, 1                       ; 127 is the signed maximum: sets OF and SF
     nop                             ; BREAKPOINT 14
+    
+    ; Part 4: bitwise operations
+    mov al, [bit_a]
+    and al, [bit_b]                 ; keeps bits set in both values
+    mov [and_result], al
+    nop                             ; BREAKPOINT 15
+
+    mov al, [bit_a]
+    or al, [bit_b]                  ; keeps bits set in either value
+    mov [or_result], al
+    nop                             ; BREAKPOINT 16
+
+    mov al, [bit_a]
+    xor al, [bit_b]                 ; keeps bits that are different
+    mov [xor_result], al
+    nop                             ; BREAKPOINT 17
+
+    mov al, [bit_a]
+    not al                          ; inverts every bit, flags do not change
+    mov [not_result], al
+    nop                             ; BREAKPOINT 18
     pop rbx
     xor rax, rax                    ; return 0
     ret
